@@ -1,0 +1,83 @@
+1.
+google.com	192.178.155.113
+GitHub.com	140.82.112.4
+Wikipedia.org	208.80.154.224
+
+2.
+Step 1: The Name - I type Wikipedia.org
+Step 2: DNS Lookup - DNS looks up Wikipedia.org to find the IP address of the site
+Step 3: The IP Address - We obtain the IP Address by converting the website's name
+Step 4: The Port - Send a request to a specific port and get a response
+Step 5: The Program - Wikipedia.org loads in our browser application
+
+3.
+http://localhost:8080/games/7	
+	protocol http
+	host localhost
+	port 8080
+	path /games/7
+	query string 
+
+https://store.example.com/games
+	protocol https
+	host store.example
+	port 443
+	path /games
+	query string 
+
+
+http://localhost:3000/games?genre=Action
+	protocol http
+	host localhost
+	port 3000
+	path /games
+	query string ?genre=Action
+
+
+https://api.example.com:8443/games?maxPrice=20&multiplayer=true
+	protocol http
+	host api.example
+	port 8443
+	path /games
+	query string ?maxPrice=20&multiplayer=true
+
+
+http://10.0.0.15:8080/studios/3/games
+	protocol http
+	host 10.0.0.15
+	port 8080
+	path /studios/3/games
+	query string 
+
+4 & 5.
+Read all the books
+GET /books no body 200
+Yes, GET methods are safe and idempotent as they only read data.
+
+Read book 5
+GET /books?id=5 no body 200
+Yes, GET methods are safe and idempotent as they only read data.
+
+Create a book
+POST /books body 201
+No, POST methods are not idempotent as they could add multiple rows of content.
+
+Replace book 5
+PUT /books?id=5 body 201
+Yes, PUT methods are idempotent as they would only change the specified row.
+
+Remove book 5
+DELETE /books?id=5 no body 204
+Yes, DELETE methods are idempotent as they would only delete the specified row.
+
+Ask for a book that does not exist
+GET /books?id=-1 no body 400
+Yes, GET methods are safe and idempotent as they only read data.
+
+Send a body the server cannot read
+POST /books body 400
+YES, POST methods are not idempotent but the server will not be able to read and process this request, so nothing changes.
+
+Use a method this address does not take
+POST /books body 404
+YES, POST methods are not idempotent but the server will not be able to read and process this request, so nothing changes.
